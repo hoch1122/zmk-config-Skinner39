@@ -68,6 +68,8 @@ nice_view_spi: &spi2 {
 			layers = <2>;
 			input-processors = <
 				&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)
+				/* 2026-11-29: 縦スクロール中に横が動く → 横(X)だけ 1/3 に鈍感化 */
+				&zip_x_scaler 1 3
 				&zip_xy_to_scroll_mapper
 				&zip_scroll_scaler 1 8
 			>;
